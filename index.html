@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERPDEX BTC チャート</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="ticker-section">
+                <div class="ticker-scroll">
+                    <div id="tickerContainer" class="ticker-items">
+                        <!-- ティッカーアイテムは動的に挿入される -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-info">
+                <div class="price-display">
+                    <p>現在の価格</p>
+                    <h2 id="currentPrice">$0.00</h2>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <label>24h高値</label>
+                        <p id="high24h">$0.00</p>
+                    </div>
+                    <div class="stat">
+                        <label>24h安値</label>
+                        <p id="low24h">$0.00</p>
+                    </div>
+                    <div class="stat">
+                        <label>データ更新 <span id="status">●</span></label>
+                        <p id="lastUpdate">更新中...</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="spread-panel">
+            <div class="spread-card" id="spread-hl">
+                <div class="spread-label">Binance <span class="spread-vs">vs</span> Hyperliquid</div>
+                <div class="spread-value" id="spread-hl-val">--</div>
+                <div class="spread-pct" id="spread-hl-pct">--</div>
+                <div class="spread-signal" id="spread-hl-sig">待機中</div>
+            </div>
+            <div class="spread-card" id="spread-ast">
+                <div class="spread-label">Binance <span class="spread-vs">vs</span> ASTER</div>
+                <div class="spread-value" id="spread-ast-val">--</div>
+                <div class="spread-pct" id="spread-ast-pct">--</div>
+                <div class="spread-signal" id="spread-ast-sig">待機中</div>
+            </div>
+        </div>
+
+        <main class="main-content">
+            <div class="chart-section">
+                <canvas id="priceChart"></canvas>
+                
+            </div>
+
+            <div class="bottom-section">
+                <div class="order-book">
+                    <div class="order-section ask">
+                        <h3>売却 (Ask)</h3>
+                        <div id="askOrders" class="orders-list"></div>
+                    </div>
+                    <div class="order-section bid">
+                        <h3>買値 (Bid)</h3>
+                        <div id="bidOrders" class="orders-list"></div>
+                    </div>
+                </div>
+                <div class="trades-history">
+                    <h3>最近の取引</h3>
+                    <div id="tradesList" class="trades-list"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>データソース: PERPDEX / 更新: リアルタイム</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
